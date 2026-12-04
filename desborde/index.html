@@ -209,6 +209,15 @@ h3 span{font-weight:400;color:var(--mut);font-size:13px}
 .ptot strong{font:34px/1 "Archivo Black",sans-serif;color:var(--cream);white-space:nowrap}
 .pbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:16px}
 .pbtn .add{padding:0 18px}
+@media (max-width:600px){.pbtn{grid-template-columns:minmax(0,1fr)}.pbtn .add{white-space:normal}.foot2{padding-bottom:96px}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:350;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fab.on{transform:scale(1)}
+.fab svg{width:30px;height:30px}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.social a:hover{background:rgba(239,231,216,.08)}
+.social svg{width:20px;height:20px}
+.card a{color:inherit}
 .tile{position:relative}.tile.ph{aspect-ratio:4/5}
 .tbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(10,6,3,.9))}
 .tbar b{display:block;font-size:16px}.tbar small{color:var(--cream);font-weight:600;font-size:14px}
@@ -305,13 +314,14 @@ h3 span{font-weight:400;color:var(--mut);font-size:13px}
   <div class="cards">
     <div class="card"><b>Dirección</b><p>Alejandro Chucarro 1257, Pocitos, Montevideo</p></div>
     <div class="card"><b>Horario</b><p>Miércoles a domingo, de 20 a 00 h</p></div>
-    <div class="card"><b>Teléfonos</b><p>092 118 323 · 2 709 4058</p></div>
+    <div class="card"><b>Teléfonos</b><p><a href="tel:+59892118323">092 118 323</a> · <a href="tel:+59827094058">2 709 4058</a></p></div>
     <div class="card"><b>Delivery y take away</b><p>Pedí desde la carta o por WhatsApp.</p></div>
   </div>
   <div class="ctas"><a class="add" href="https://wa.me/59892118323" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="add alt" href="https://www.google.com/maps/search/?api=1&amp;query=Alejandro+Chucarro+1257+Montevideo" target="_blank" rel="noopener">Cómo llegar</a><a class="add ghost" href="https://www.instagram.com/desborde.pizzeria/" target="_blank" rel="noopener">Instagram</a></div>
 </div></section>
 </main>
-<footer class="foot2"><span class="logo">DESBORDE.</span><span class="tag">pizza de barrio.</span><p class="fine">Web por <a href="/" style="color:inherit">Utilia</a></p></footer>
+<footer class="foot2"><span class="logo">DESBORDE.</span><span class="tag">pizza de barrio.</span><div class="social"><a href="https://wa.me/59892118323" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a><a href="https://www.instagram.com/desborde.pizzeria/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@desborde.pizzeria</a><a href="tel:+59892118323"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a></div><p class="fine">Web por <a href="/" style="color:inherit">Utilia</a></p></footer>
+<a class="fab" id="fab" href="https://wa.me/59892118323?text=Hola%20Desborde!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" style="color:#fff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Tu pedido">
   <div class="dh"><h2>Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">✕</button></div>
@@ -662,6 +672,7 @@ $('#pMinus').onclick=()=>{P.n=Math.max(1,P.n-1);$('#pVal').textContent=P.n;build
 $('#pPlus').onclick=()=>{P.n=Math.min(30,P.n+1);$('#pVal').textContent=P.n;buildPack()};
 document.querySelectorAll('#arma .seg').forEach(sg=>sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;P[sg.dataset.k]=+b.dataset.v;[...sg.children].forEach(x=>x.classList.toggle('on',x===b));buildPack()});
 buildPack();
+new IntersectionObserver(([e])=>$('#fab').classList.toggle('on',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('carta'));
 $('#lines').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const l=cart[+b.dataset.k];l.qty+=+b.dataset.d;if(l.qty<1)cart.splice(+b.dataset.k,1);saveCart()};
 const openCart=o=>{$('#drawer').classList.toggle('on',o);$('#scrim').classList.toggle('on',o)};
 $('#cartBtn').onclick=()=>openCart(true);$('#closeCart').onclick=()=>openCart(false);$('#scrim').onclick=()=>openCart(false);
