@@ -137,7 +137,7 @@ function renderPanel() {
     <ul class="alg">${ALG.map((a) => `<li class="${al.has(a.k) ? "yes" : ""}">${a.n}<b>${al.has(a.k) ? "Contiene" : "No contiene"}</b></li>`).join("")}</ul>
     <p class="fine">Calculado según los ingredientes elegidos. Si tenés una alergia, avisanos.</p>
     ${p.sizes.length > 1 ? `<h3>${E(C.sizeLabel)}</h3><div class="seg">${p.sizes.map((s, k) => `<button class="${c.size === k ? "on" : ""}" data-size="${k}">${E(s.n)}<small>${E(s.d)} · ${fmt(s.$)}</small></button>`).join("")}</div>` : ""}`;
-  $("#qVal").textContent = c.qty; $("#addBtn").textContent = `Agregar · ${fmt(unit(i) * c.qty)}`;
+  $("#qVal").textContent = c.qty; $("#addBtn").disabled = !!p.soldOut; $("#addBtn").textContent = p.soldOut ? "Agotado por hoy" : `Agregar · ${fmt(unit(i) * c.qty)}`;
 }
 $("#pscroll").addEventListener("click", (e) => {
   const i = settled, c = cfg[i], b = e.target.closest("button"); if (!b) return;
@@ -152,13 +152,14 @@ $("#qMinus").onclick = () => { const c = cfg[settled]; c.qty = Math.max(1, c.qty
 $("#qPlus").onclick = () => { const c = cfg[settled]; c.qty = Math.min(20, c.qty + 1); renderPanel(); };
 $("#addBtn").onclick = () => {
   const i = settled, c = cfg[i], p = P[i];
+  if (p.soldOut) return;
   const d = [p.sizes.length > 1 ? p.sizes[c.size].n.toLowerCase() : "", ...optSel(i).map(([g, ch]) => ch.t || (g.n + " " + ch.n).toLowerCase()), ...[...c.off].map((k) => "sin " + ING[k].n.toLowerCase()), ...[...c.ext].map((k) => "+ " + exOf(p).find((e) => e.k === k).n.toLowerCase())].filter(Boolean).join(", ");
   Bull.add({ id: p.id, n: p.n, d, p: unit(i), q: c.qty, img: p.img, b: p.brand || "" });
   c.qty = 1; renderPanel(); if (sel !== i) select(i);
 };
 
 /* ---------- lista rápida ---------- */
-$("#mlist").innerHTML = C.cats.filter((k) => k.c !== "bebidas").map((k) => `<div><h3 class="mh">${E(k.n)}</h3>${P.map((p, i) => p.c !== k.c ? "" : `<div class="row"><img src="${p.img}" alt="" loading="lazy"><div><button class="nm" data-see="${i}">${E(p.n)}</button><p class="ds">${E(p.ing.map((x) => ING[x].n).join(", "))}</p></div><button class="plus" data-add="${i}" aria-label="Agregar ${E(p.n)}">+ ${fmt(p.sizes[0].$)}</button></div>`).join("")}</div>`).join("")
+$("#mlist").innerHTML = C.cats.filter((k) => k.c !== "bebidas").map((k) => `<div><h3 class="mh">${E(k.n)}</h3>${P.map((p, i) => p.c !== k.c ? "" : `<div class="row"><img src="${p.img}" alt="" loading="lazy"><div><button class="nm" data-see="${i}">${E(p.n)}</button><p class="ds">${E(p.ing.map((x) => ING[x].n).join(", "))}</p></div>${p.soldOut ? `<span class="plus" style="opacity:.55">Agotado</span>` : `<button class="plus" data-add="${i}" aria-label="Agregar ${E(p.n)}">+ ${fmt(p.sizes[0].$)}</button>`}</div>`).join("")}</div>`).join("")
   + `<div><h3 class="mh">Bebidas</h3>${BEBIDAS.map((d, k) => `<div class="row"><span class="ico"></span><div><b>${E(d.n)}</b></div><button class="plus" data-dr="${k}" aria-label="Agregar ${E(d.n)}">+ ${fmt(d.p)}</button></div>`).join("")}</div>`;
 $("#mlist").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;

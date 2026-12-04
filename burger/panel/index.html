@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Panel · Burger Bull</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111418;--cream:#F4F2EE;--paper:#fff;--line:#E2DED6;--mute:#5A5F67;--or:#FF5A1F;--ok:#1E7A4C;--no:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:var(--cream);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk"}
+.brand small{font:500 13px Inter;color:#A9AEB6}
+header a{color:var(--cream);font-size:14px}
+.tabs{display:flex;gap:6px;padding:14px 0 6px;overflow-x:auto}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;white-space:nowrap;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.cat{font:700 14px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:22px 0 8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.card.off{opacity:.62}
+.card img{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#F6F1E9;flex-shrink:0}
+.card .mid{flex:1;min-width:0}
+.card b{display:block;font-size:16px;line-height:1.25}
+.card .sub{font-size:13px;color:var(--mute)}
+.price{display:flex;align-items:center;gap:4px;margin-top:6px}
+.price span{font-size:14px;color:var(--mute)}
+.price input{width:96px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:600;min-height:40px}
+.sw{display:block;position:relative;width:58px;height:34px;flex-shrink:0}
+.card>div:last-child{flex-shrink:0}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#C9C4BB;transition:.2s}
+.sw i:after{content:"";position:absolute;width:26px;height:26px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--ok)}
+.sw input:checked+i:after{left:28px}
+.sw input:focus-visible+i{outline:3px solid var(--or);outline-offset:2px}
+.swl{font-size:12px;font-weight:600;text-align:center;margin-top:4px;width:58px}
+.more{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:6px 0;cursor:pointer;min-height:32px}
+.edit{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.edit.open{display:flex}
+.edit label{font-size:13px;font-weight:600}
+.edit input,.edit textarea,.edit select,.add input,.add textarea,.add select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.edit textarea,.add textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:0 18px;min-height:46px;font-weight:600;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.or{background:var(--or);border-color:var(--or)}
+.btn.danger{border-color:var(--no);color:var(--no)}
+.add{background:var(--paper);border:2px dashed #BDB7AC;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.add h3{font-size:18px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#FFF1E8;color:#9A3412;margin-left:6px;vertical-align:middle}
+.pill.ok{background:#E7F6EE;color:var(--ok)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(244,242,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.bar .btn{flex:1}
+.bar .st{font-size:13px;color:var(--mute);flex:1}
+.login{max-width:380px;margin:12vh auto 0;padding:24px;background:var(--paper);border-radius:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.login input{border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+.err{color:var(--no);font-size:14px;min-height:20px}
+.demo{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:10px 12px;font-size:14px}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:30;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">
+    <svg width="22" height="27" viewBox="0 -24 100 124" aria-hidden="true"><rect x="40" y="-22" width="20" height="20" rx="5" fill="#FF5A1F"/><g fill="#F4F2EE"><rect width="28" height="28" rx="6"/><rect y="36" width="28" height="28" rx="6"/><rect y="72" width="28" height="28" rx="6"/><rect x="36" y="72" width="28" height="28" rx="6"/><rect x="72" width="28" height="28" rx="6"/><rect x="72" y="36" width="28" height="28" rx="6"/><rect x="72" y="72" width="28" height="28" rx="6"/></g></svg>
+    <div>Burger Bull<br><small>Panel de la carta</small></div>
+  </div>
+  <a href="../" target="_blank" rel="noopener">Ver carta ↗</a>
+</div></header>
+
+<main class="wrap">
+  <form class="login" id="login">
+    <h1>Entrá a tu panel</h1>
+    <p class="note" style="margin:0">Cambiá precios, marcá lo que no hay hoy y sumá productos. Se ve en la carta al instante.</p>
+    <div class="demo" id="demoHint">Es una demo: la contraseña es <b>bull2026</b></div>
+    <label for="pw" style="font-weight:600;font-size:14px">Contraseña</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn dark" type="submit">Entrar</button>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button role="tab" aria-selected="true" data-tab="prod">Productos</button>
+      <button role="tab" aria-selected="false" data-tab="ing">Ingredientes</button>
+      <button role="tab" aria-selected="false" data-tab="ext">Extras</button>
+    </div>
+    <section id="t-prod"></section>
+    <section id="t-ing" hidden></section>
+    <section id="t-ext" hidden></section>
+  </div>
+</main>
+
+<div class="bar" id="bar" hidden><div class="wrap">
+  <span class="st" id="st">Sin cambios</span>
+  <button class="btn or" id="save" type="button">Publicar cambios</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../data.js"></script>
+<script src="../menu.js"></script>
+<script>
+const SLUG = "burger", API = "/api", $ = (s) => document.querySelector(s);
+const BASE = window.C3;
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let TOKEN = localStorage.getItem("utilia_tok_" + SLUG) || "", O = { items: {}, ingOff: [], extras: {}, newItems: [] }, PH = {}, dirty = false, demo = true;
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function mark() { dirty = true; $("#st").textContent = "Tenés cambios sin publicar"; }
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, Object.assign({}, opt, { headers: Object.assign({ "content-type": "application/json", authorization: "Bearer " + TOKEN }, opt.headers || {}) }));
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/login") { logout(); throw new Error("Tu sesión venció, entrá de nuevo"); }
+  if (!r.ok) throw new Error(j.error || "Algo falló");
+  return j;
+}
+function logout() { TOKEN = ""; localStorage.removeItem("utilia_tok_" + SLUG); $("#app").hidden = true; $("#bar").hidden = true; $("#login").hidden = false; }
+
+$("#login").onsubmit = async (e) => {
+  e.preventDefault(); $("#lerr").textContent = "";
+  try { const j = await api("/login", { method: "POST", body: JSON.stringify({ slug: SLUG, password: $("#pw").value }) }); TOKEN = j.token; localStorage.setItem("utilia_tok_" + SLUG, TOKEN); start(); }
+  catch (er) { $("#lerr").textContent = er.message; }
+};
+
+async function start() {
+  try {
+    const j = await api("/panel/" + SLUG);
+    O = Object.assign({ items: {}, ingOff: [], extras: {}, newItems: [] }, j.ovr || {});
+    PH = Object.fromEntries((j.photos || []).map((p) => [p.id, p.status]));
+    $("#login").hidden = true; $("#app").hidden = false; $("#bar").hidden = false;
+    render(); dirty = false; $("#st").textContent = j.updated ? "Publicado " + new Date(j.updated).toLocaleString("es-UY", { dateStyle: "short", timeStyle: "short" }) : "Sin cambios";
+  } catch (er) { if (TOKEN) toast(er.message); }
+}
+
+/* ---------- productos ---------- */
+const catName = (c) => (BASE.cats.find((x) => x.c === c) || {}).n || c;
+const imgOf = (p) => "../" + p.img;
+function item(id) { return O.items[id] = O.items[id] || {}; }
+function prodCard(p) {
+  const o = O.items[p.id] || {}, price = o.p != null ? o.p : p.sizes[0].$, on = !o.off;
+  return `<div class="card ${on ? "" : "off"}" data-id="${p.id}">
+    <img src="${esc(imgOf(p))}" alt="">
+    <div class="mid">
+      <b>${esc(o.n || p.n)}</b>
+      <div class="price"><span>$</span><input type="number" inputmode="numeric" min="0" step="10" value="${price}" data-k="p" aria-label="Precio de ${esc(o.n || p.n)}"></div>
+      <button class="more" type="button" data-act="edit">Editar nombre y descripción</button>
+      <div class="edit">
+        <label>Nombre<input data-k="n" value="${esc(o.n || p.n)}" maxlength="80"></label>
+        <label>Descripción<textarea data-k="d" maxlength="400">${esc(o.d || p.d)}</textarea></label>
+        <div class="row"><button class="btn danger" type="button" data-act="hide">Quitar de la carta</button></div>
+      </div>
+    </div>
+    <div><label class="sw"><input type="checkbox" ${on ? "checked" : ""} data-k="on" aria-label="${esc(p.n)} disponible hoy"><i></i></label><div class="swl">${on ? "Hay" : "Agotado"}</div></div>
+  </div>`;
+}
+function newCard(x, k) {
+  const st = PH[x.photo], on = !x.off;
+  return `<div class="card ${on ? "" : "off"}" data-new="${k}">
+    <img src="${x.photo ? API + "/img/" + esc(x.photo) : ""}" alt="">
+    <div class="mid">
+      <b>${esc(x.n)} <span class="pill ${st === "approved" ? "ok" : ""}">${st === "approved" ? "En la carta" : "Foto en revisión"}</span></b>
+      <div class="price"><span>$</span><input type="number" inputmode="numeric" min="0" step="10" value="${x.p}" data-k="p" aria-label="Precio de ${esc(x.n)}"></div>
+      <button class="more" type="button" data-act="del">Borrar producto</button>
+    </div>
+    <div><label class="sw"><input type="checkbox" ${on ? "checked" : ""} data-k="on" aria-label="${esc(x.n)} disponible hoy"><i></i></label><div class="swl">${on ? "Hay" : "Agotado"}</div></div>
+  </div>`;
+}
+function renderProd() {
+  const hidden = BASE.items.filter((p) => (O.items[p.id] || {}).hidden);
+  let h = `<p class="note">Tocá el interruptor para marcar algo como agotado. Cambiá el precio y apretá <b>Publicar cambios</b>.</p>`;
+  BASE.cats.filter((c) => c.c !== "bebidas").forEach((c) => {
+    const list = BASE.items.filter((p) => p.c === c.c && !(O.items[p.id] || {}).hidden);
+    const news = O.newItems.map((x, k) => [x, k]).filter(([x]) => x.c === c.c);
+    if (!list.length && !news.length) return;
+    h += `<h2 class="cat">${esc(c.n)}</h2>` + list.map(prodCard).join("") + news.map(([x, k]) => newCard(x, k)).join("");
+  });
+  if (hidden.length) h += `<h2 class="cat">Quitados de la carta</h2>` + hidden.map((p) => `<div class="card off"><img src="${esc(imgOf(p))}" alt=""><div class="mid"><b>${esc(p.n)}</b></div><button class="btn" type="button" data-restore="${p.id}">Volver a mostrar</button></div>`).join("");
+  h += `<form class="add" id="addForm">
+    <h3>Agregar un producto</h3>
+    <label>Nombre<input name="n" required maxlength="80" placeholder="Ej: Bull Doble Cheddar"></label>
+    <label>Descripción<textarea name="d" maxlength="400" placeholder="Qué lleva y por qué está buena"></textarea></label>
+    <div class="row"><label style="flex:1">Categoría<select name="c">${BASE.cats.filter((c) => c.c !== "bebidas").map((c) => `<option value="${c.c}">${esc(c.n)}</option>`).join("")}</select></label>
+    <label style="flex:1">Precio<input name="p" type="number" inputmode="numeric" min="0" step="10" required></label></div>
+    <label>Foto del producto<input name="f" type="file" accept="image/*" required></label>
+    <p class="note" style="margin:0">${demo ? "En la demo la foto aparece al instante." : "Revisamos la foto y la dejamos pareja con el resto de la carta antes de publicarla."}</p>
+    <button class="btn dark" type="submit">Agregar producto</button>
+  </form>`;
+  $("#t-prod").innerHTML = h;
+}
+$("#t-prod").addEventListener("input", (e) => {
+  const c = e.target.closest(".card"); if (!c || !e.target.dataset.k) return;
+  const k = e.target.dataset.k, v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  const tgt = c.dataset.id ? item(c.dataset.id) : O.newItems[+c.dataset.new];
+  if (k === "p") tgt.p = v === "" ? undefined : Math.max(0, Math.round(+v));
+  else if (k === "on") { tgt.off = !v; c.classList.toggle("off", !v); c.querySelector(".swl").textContent = v ? "Hay" : "Agotado"; }
+  else tgt[k] = v;
+  mark();
+});
+$("#t-prod").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const c = b.closest(".card");
+  if (b.dataset.act === "edit") c.querySelector(".edit").classList.toggle("open");
+  if (b.dataset.act === "hide") { item(c.dataset.id).hidden = true; mark(); renderProd(); }
+  if (b.dataset.act === "del") { O.newItems.splice(+c.dataset.new, 1); mark(); renderProd(); }
+  if (b.dataset.restore) { item(b.dataset.restore).hidden = false; mark(); renderProd(); }
+});
+$("#t-prod").addEventListener("submit", async (e) => {
+  e.preventDefault(); const f = e.target, btn = f.querySelector("button[type=submit]");
+  const file = f.f.files[0]; if (!file) return;
+  btn.disabled = true; btn.textContent = "Subiendo foto…";
+  try {
+    const data = await shrink(file);
+    const j = await api("/photo/" + SLUG, { method: "POST", body: JSON.stringify({ data }) });
+    PH[j.id] = j.status;
+    O.newItems.push({ id: "n" + Date.now().toString(36), c: f.c.value, n: f.n.value.trim(), d: f.d.value.trim(), p: Math.round(+f.p.value || 0), photo: j.id });
+    mark(); renderProd(); toast("Producto agregado. Apretá Publicar cambios.");
+  } catch (er) { toast(er.message); btn.disabled = false; btn.textContent = "Agregar producto"; }
+});
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => { const s = Math.min(1, 900 / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+      cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); let d = cv.toDataURL("image/webp", .82); if (!d.startsWith("data:image/webp")) d = cv.toDataURL("image/jpeg", .85); res(d); };
+    im.onerror = () => rej(new Error("No se pudo leer la foto")); im.src = url;
+  });
+}
+
+/* ---------- ingredientes ---------- */
+function renderIng() {
+  const used = new Set(); BASE.items.forEach((p) => (p.ing || []).forEach((k) => used.add(k))); BASE.extras.forEach((e) => used.add(e.k));
+  const keys = [...used].filter((k) => ING[k] && ING[k].n).sort((a, b) => ING[a].n.localeCompare(ING[b].n, "es"));
+  $("#t-ing").innerHTML = `<p class="note">¿Se terminó algo? Apagalo y la carta avisa "Hoy sin…" en cada producto que lo lleva, y deja de ofrecerlo como extra.</p>` +
+    keys.map((k) => { const on = !O.ingOff.includes(k), n = BASE.items.filter((p) => (p.ing || []).includes(k)).length;
+      return `<div class="card ${on ? "" : "off"}" data-ing="${k}"><div class="mid"><b>${esc(ING[k].n)}</b><div class="sub">En ${n} producto${n === 1 ? "" : "s"}</div></div>
+        <div><label class="sw"><input type="checkbox" ${on ? "checked" : ""} aria-label="Hay ${esc(ING[k].n)}"><i></i></label><div class="swl">${on ? "Hay" : "No hay"}</div></div></div>`; }).join("");
+}
+$("#t-ing").addEventListener("change", (e) => {
+  const c = e.target.closest("[data-ing]"); if (!c) return; const k = c.dataset.ing, on = e.target.checked;
+  O.ingOff = O.ingOff.filter((x) => x !== k); if (!on) O.ingOff.push(k);
+  c.classList.toggle("off", !on); c.querySelector(".swl").textContent = on ? "Hay" : "No hay"; mark();
+});
+
+/* ---------- extras ---------- */
+function renderExt() {
+  $("#t-ext").innerHTML = `<p class="note">Lo que el cliente puede sumar a su burger.</p>` + BASE.extras.map((e) => {
+    const o = O.extras[e.k] || {}, on = !o.off;
+    return `<div class="card ${on ? "" : "off"}" data-ext="${e.k}"><div class="mid"><b>${esc(e.n)}</b>
+      <div class="price"><span>+ $</span><input type="number" inputmode="numeric" min="0" step="10" value="${o.$ != null ? o.$ : e.$}" data-k="p" aria-label="Precio de ${esc(e.n)}"></div></div>
+      <div><label class="sw"><input type="checkbox" ${on ? "checked" : ""} data-k="on" aria-label="${esc(e.n)} disponible"><i></i></label><div class="swl">${on ? "Hay" : "No hay"}</div></div></div>`; }).join("");
+}
+$("#t-ext").addEventListener("input", (e) => {
+  const c = e.target.closest("[data-ext]"); if (!c) return; const o = O.extras[c.dataset.ext] = O.extras[c.dataset.ext] || {};
+  if (e.target.dataset.k === "p") o.$ = e.target.value === "" ? undefined : Math.max(0, Math.round(+e.target.value));
+  else { o.off = !e.target.checked; c.classList.toggle("off", o.off); c.querySelector(".swl").textContent = o.off ? "No hay" : "Hay"; }
+  mark();
+});
+
+/* ---------- tabs, guardar, restaurar ---------- */
+document.querySelector(".tabs").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  ["prod", "ing", "ext"].forEach((t) => ($("#t-" + t).hidden = t !== b.dataset.tab));
+};
+function render() { renderProd(); renderIng(); renderExt(); }
+$("#save").onclick = async () => {
+  const b = $("#save"); b.disabled = true; b.textContent = "Publicando…";
+  try { await api("/panel/" + SLUG, { method: "PUT", body: JSON.stringify({ ovr: O }) }); dirty = false; $("#st").textContent = "Publicado recién"; toast("Listo, ya se ve en la carta"); }
+  catch (er) { toast(er.message); }
+  b.disabled = false; b.textContent = "Publicar cambios";
+};
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+const reset = document.createElement("button");
+reset.className = "btn"; reset.type = "button"; reset.textContent = "Restaurar la carta original"; reset.style.margin = "28px 0 0";
+reset.onclick = async () => { try { await api("/panel/" + SLUG, { method: "DELETE" }); toast("Carta restaurada"); start(); } catch (er) { toast(er.message); } };
+$("#app").appendChild(reset);
+if (TOKEN) start();
+</script>
+</body>
+</html>

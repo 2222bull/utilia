@@ -25,3 +25,13 @@ Cada push a `main` publica solo.
 En `index.html`, al final, `const WHATSAPP = ""`. Poner el número (ej. `59899123456`) y todos los botones de contacto pasan de Instagram a WhatsApp.
 
 Marcas, precios y datos de las demos son de muestra.
+
+## Panel del local (cartas editables)
+
+- Panel de la demo: `/burger/panel/` (contraseña `bull2026`). Cambios en precios, textos, agotados, ingredientes sin stock, extras y productos nuevos con foto.
+- La carta carga los cambios desde `/api/menu/<local>` y los aplica con `ovr.js` sobre la carta base (`menu.js`).
+- Backend: Cloudflare Pages Functions (`functions/`) + base D1 vinculada como `DB`. Las tablas se crean solas.
+- Fotos de clientes reales quedan "pendientes" hasta aprobarlas. Las demos se aprueban solas.
+- Administración (solo Douglas): variable `ADMIN_KEY` (mín. 12 caracteres) en el proyecto de Cloudflare.
+  - `GET/POST /api/admin/photos` con header `x-admin-key` → ver y aprobar fotos.
+  - `POST /api/admin/pass` `{ slug, password }` → crear la contraseña del panel de un local.
