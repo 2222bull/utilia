@@ -1,0 +1,27 @@
+/* Carrito compartido. Cada marca define --ck-bg, --ck-ink, --ck-acc, --ck-acc-ink, --ck-line, --ck-font */
+.ck-fab{position:fixed;z-index:60;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;border:0;border-radius:999px;background:var(--ck-acc);color:var(--ck-acc-ink);font:700 16px/1 var(--ck-font);box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;transform:translateY(120px);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.4,.4,1),visibility .35s}
+.ck-fab.on{transform:none;visibility:visible}.ck-fab b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:99px;background:var(--ck-acc-ink);color:var(--ck-acc);font-size:14px}
+.ck-fab i{font-style:normal;white-space:nowrap}.ck-fab.bump{animation:ckb .4s}@keyframes ckb{40%{transform:scale(1.12)}}
+.ck-scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}.ck-scrim.open{opacity:1;pointer-events:auto}
+.ck-drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:var(--ck-bg);color:var(--ck-ink);font-family:var(--ck-font);transform:translateX(105%);transition:transform .3s ease;box-shadow:-20px 0 50px rgba(0,0,0,.3)}
+.ck-drawer.open{transform:none}.ck-drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--ck-line)}
+.ck-drawer h2{margin:0;font-size:24px;line-height:1.1}.ck-drawer h2 small{font-size:14px;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--ck-acc);color:var(--ck-acc-ink)}.ck-drawer h2 small:empty{display:none}
+.ck-x{width:44px;height:44px;border:0;border-radius:99px;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.ck-body{overflow:auto;padding:8px 20px 28px;flex:1}
+.ck-list{list-style:none;margin:0;padding:0}.ck-list li{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"i t t" "i q p";gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ck-line)}
+.ck-list img,.ck-dot{grid-area:i;width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--ck-line)}.ck-list li>div:nth-child(2){grid-area:t;line-height:1.25}
+.ck-list small{display:block;opacity:.7;font-size:13px}.ck-list em{display:inline-block;font-style:normal;font-size:12px;opacity:.6}
+.ck-q{grid-area:q;display:flex;align-items:center;gap:6px}.ck-q button{width:36px;height:36px;border-radius:99px;border:1px solid var(--ck-line);background:transparent;color:inherit;font-size:18px;cursor:pointer}.ck-q span{min-width:20px;text-align:center;font-weight:700}
+.ck-list strong{grid-area:p;white-space:nowrap}.ck-empty{opacity:.7;padding:18px 0}
+.ck-form{display:grid;gap:12px;margin-top:16px}.ck-modo{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ck-modo legend{font-weight:700;margin-bottom:6px;padding:0}
+.ck-modo label{position:relative}.ck-modo input{position:absolute;opacity:0}.ck-modo span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ck-line);cursor:pointer}
+.ck-modo input:checked+span{background:var(--ck-ink);color:var(--ck-bg);border-color:var(--ck-ink)}.ck-modo input:focus-visible+span{outline:3px solid var(--ck-acc)}
+.solo-mesa{display:none}.en-mesa .solo-mesa{display:block}
+.ck-f{display:grid;gap:6px;font-weight:700;font-size:14px}.ck-f input{font:16px var(--ck-font);min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ck-line);background:transparent;color:inherit}
+.ck-dir{display:none}.ck-form.is-delivery .ck-dir{display:grid}.ck-env{display:none}.ck-form.is-delivery .ck-env{display:flex}
+.ck-tot{display:flex;justify-content:space-between;font-size:15px}.ck-big{font-size:20px;font-weight:800;padding-top:8px;border-top:1px solid var(--ck-line)}
+.ck-send{display:grid;place-items:center;min-height:54px;border-radius:14px;background:#1fa855;color:#fff;font-weight:800;text-decoration:none;font-size:17px}
+.ck-small{font-size:13px;opacity:.65;margin:0;text-align:center}
+.ck-toast{position:fixed;z-index:90;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:var(--ck-ink);color:var(--ck-bg);font:600 15px var(--ck-font);pointer-events:none;transition:.25s;white-space:nowrap}
+.ck-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.ck-fab,.ck-drawer,.ck-toast{transition:none}.ck-fab.bump{animation:none}}

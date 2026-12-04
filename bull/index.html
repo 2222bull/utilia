@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" data-brand="burger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bull · Carta 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="carta3d.css">
+<style>
+/* VOICE: una cocina, dos marcas, un pedido. IDEA: la misma carta 3D cambia de mesa al cambiar de pestaña: plancha roja para burgers, piedra verde para pizzas.
+   PICTURE: burgers balanceándose sobre la plancha, pizzas napolitanas 3D sobre la piedra; ingredientes reales saltando. COLOUR+TYPE: cada marca trae lo suyo; Anton/Archivo y Big Shoulders/DM Sans.
+   LAYOUT: barra con pestañas de marca, escenario + panel, lista rápida, local, footer. */
+html[data-brand=burger]{color-scheme:light;--stage:#121112;--panel:#fff7ee;--pink:#160d0b;--mut:#7a6a62;--line:rgba(22,13,11,.14);--chip:#f3e7d8;--acc:#ffc934;--acc-ink:#160d0b;
+--bar:#c91913;--bar-ink:#fff7ee;--nfont:Anton,Impact,sans-serif;--bfont:Archivo,system-ui,sans-serif;--namec:#c91913;
+--shade:radial-gradient(46% 40% at 50% 60%,rgba(255,120,40,.28),transparent 72%),linear-gradient(#121112 0%,rgba(18,17,18,.95) 24%,rgba(18,17,18,.3) 48%,rgba(18,17,18,0) 62%),radial-gradient(90% 80% at 50% 55%,transparent 55%,rgba(0,0,0,.75) 100%)}
+html[data-brand=pizza]{color-scheme:light;--stage:#0c2116;--panel:#fbfaf5;--pink:#10231a;--mut:#5f6f66;--line:rgba(16,35,26,.14);--chip:#ebe8de;--acc:#e2321f;--acc-ink:#fff;
+--bar:#13301f;--bar-ink:#fbfaf5;--nfont:"Big Shoulders Display",Impact,sans-serif;--bfont:"DM Sans",system-ui,sans-serif;--namec:#fbfaf5;
+--shade:radial-gradient(46% 40% at 50% 60%,rgba(255,225,170,.18),transparent 72%),linear-gradient(#0c2116 0%,rgba(12,33,22,.95) 24%,rgba(12,33,22,.3) 48%,rgba(12,33,22,0) 62%),radial-gradient(90% 80% at 50% 55%,transparent 55%,rgba(0,0,0,.7) 100%)}
+:root{--ck-bg:#fbfaf5;--ck-ink:#15110e;--ck-acc:#ffc934;--ck-acc-ink:#15110e;--ck-line:rgba(21,17,14,.14);--ck-font:"DM Sans",system-ui,sans-serif}
+.top,.panel,.buy,.stage,body,.local,footer{transition:background-color .45s,color .45s}
+html[data-brand=pizza] .bigname{color:transparent;-webkit-text-stroke:2px rgba(251,250,245,.9);text-shadow:none}
+.brands{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.22);margin-left:12px}
+.brands button{min-height:42px;padding:0 16px;border:0;border-radius:99px;background:transparent;color:inherit;font:800 15px var(--bfont);white-space:nowrap}
+.brands button[aria-pressed=true]{background:var(--bar-ink);color:var(--bar)}
+@media(max-width:600px){.top .logo span{display:none}.brands{margin-left:auto}.brands button{padding:0 12px;font-size:14px}.top .links{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M2 3c0 10 7 15 14 15h10c7 0 14-5 14-15-3 6-8 8-13 8H15C10 11 5 9 2 3Z" fill="currentColor"/><rect x="14" y="14" width="14" height="12" rx="6" fill="currentColor"/></svg><span>BULL</span></a>
+  <div class="brands" role="group" aria-label="Elegí la marca"><button data-b="burger" aria-pressed="true">Burger Bull</button><button data-b="pizza" aria-pressed="false">Pizza Bull</button></div>
+  <nav class="links web-only"><a href="#lista">Lista rápida</a><a href="#local">El local</a></nav>
+  <span class="mesa" id="mesa" hidden></span>
+</header>
+<div class="app" id="carta"></div>
+<section class="band" id="lista"><div class="in">
+  <h2>Lista rápida</h2><p class="lead">Burgers y pizzas en el mismo pedido. Tocá un nombre para verlo en 3D.</p>
+  <div class="mcats" id="mlist"></div>
+  <p class="fine">Marcas, carta y precios de muestra.</p>
+</div></section>
+<section class="band local web-only" id="local"><div class="in">
+  <h2>Una cocina, dos marcas</h2>
+  <div class="card"><b>Burger Bull</b><p>Av. 18 de Julio 1234, Centro</p><p>Martes a domingo desde las 19 h</p></div>
+  <div class="card"><b>Pizza Bull</b><p>Bulevar Artigas 1500, Parque Batlle</p><p>Todos los días desde las 18 h</p></div>
+  <div class="card"><b>Un solo pedido</b><p>Pedí de las dos marcas y llega todo junto. Delivery $90.</p><p>WhatsApp 099 000 000</p></div>
+</div></section>
+<footer><span>Bull · marcas y datos de muestra</span><span>Carta 3D por 2222bull</span></footer>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+Bull.init({ key: "bull3d", nombre: "Bull", wa: "59899000000", envio: 90 });
+const i = (...a) => a;
+const BING = {
+  panpapa: { fly: false, n: "Pan de papa", img: i("pan"), a: ["gluten"], s: 1.5, c: 1 },
+  brioche: { fly: false, n: "Pan brioche", img: i("pan"), a: ["gluten", "huevo", "lacteos"], s: 1.5, c: 1 },
+  panchile: { fly: false, n: "Pan con chile", img: i("pan-chile"), a: ["gluten"], s: 1.5, c: 1 },
+  panintegral: { fly: false, n: "Pan integral", img: i("pan-integral"), a: ["gluten"], s: 1.5, c: 1 },
+  carne: { n: "Doble carne smash", img: i("carne"), s: 1.25, c: 2 },
+  carne3: { n: "Triple carne smash", img: i("carne"), s: 1.25, c: 3 },
+  medallon: { n: "Medallón 180 g", img: i("carne"), s: 1.35, c: 1 },
+  cheddar: { n: "Cheddar", img: i("cheddar"), a: ["lacteos"], s: 1, c: 2 },
+  pepperjack: { n: "Pepper jack", img: i("muzza-1", "muzza-2"), a: ["lacteos"], s: .9, c: 2 },
+  cebolla: { n: "Cebolla", img: i("cebolla-blanca"), s: .9, c: 2 },
+  cebcaram: { n: "Cebolla caramelizada", img: i("cebolla-caramelizada"), s: 1, c: 2 },
+  cebmorada: { n: "Cebolla morada", img: i("cebolla-morada-1", "cebolla-morada-2", "cebolla-morada-3"), s: .85, c: 3 },
+  pepinillos: { n: "Pepinillos", img: i("pepinillo-1", "pepinillo-2", "pepinillo-3"), s: .6, c: 4 },
+  salsabull: { n: "Salsa Bull", img: i("salsa-bull"), a: ["huevo", "mostaza"], s: .8, c: 1 },
+  chipotle: { n: "Mayo chipotle", img: i("salsa-bull"), a: ["huevo"], s: .8, c: 1 },
+  mielmostaza: { n: "Mayo miel y mostaza", img: i("miel"), a: ["huevo", "mostaza"], s: .8, c: 1 },
+  alioli: { n: "Alioli vegano", img: i("salsa-bull"), s: .8, c: 1 },
+  bbq: { n: "BBQ", img: i("bbq"), s: .75, c: 1 },
+  panceta: { n: "Panceta", img: i("panceta-1", "panceta-2"), s: 1, c: 3 },
+  jalapenos: { n: "Jalapeños", img: i("jalapeno-1", "jalapeno-2"), s: .7, c: 3 },
+  azul: { n: "Queso azul", img: i("queso-azul-1", "queso-azul-2", "queso-azul-3"), a: ["lacteos"], s: .7, c: 3 },
+  rucula: { n: "Rúcula", img: i("rucula-1", "rucula-2", "rucula-hoja"), s: .85, c: 3 },
+  pollo: { n: "Pollo frito", img: i("pollo"), a: ["gluten", "huevo"], s: 1.3, c: 1 },
+  coleslaw: { n: "Coleslaw", img: i("coleslaw"), a: ["huevo"], s: 1, c: 2 },
+  veggie: { n: "Medallón vegetal", img: i("veggie"), a: ["gluten"], s: 1.3, c: 1 },
+  qvegano: { n: "Queso vegano", img: i("cheddar"), s: 1, c: 1 },
+  palta: { n: "Palta", img: i("palta"), s: 1, c: 2 },
+  tomate: { n: "Tomate", img: i("tomate"), s: .85, c: 2 },
+  lechuga: { n: "Lechuga", img: i("lechuga"), s: 1.1, c: 2 },
+  huevo: { n: "Huevo a la plancha", img: i("huevo"), a: ["huevo"], s: 1, c: 1 },
+  papas: { n: "Papas", img: i("papas"), s: 1.2, c: 2 },
+  salsacheddar: { n: "Salsa cheddar", img: i("cheddar"), a: ["lacteos"], s: .9, c: 2 },
+  verdeo: { n: "Verdeo", img: i(), c: 0 },
+  aro: { n: "Aros de cebolla", img: i("aro-cebolla"), a: ["gluten", "huevo"], s: 1, c: 3 },
+  dip: { n: "Dip Bull", img: i("salsa-bull"), a: ["huevo", "mostaza"], s: .8, c: 1 },
+  sal: { n: "Sal en escamas", img: i(), c: 0 }
+};
+const PING = {
+  salsa: { n: "Salsa de tomate", img: i("salsa-tomate"), s: .9, c: 1 },
+  muzza: { n: "Muzzarella", img: i("muzza-1", "muzza-2", "muzza-3"), a: ["lacteos"], s: .8, c: 3 },
+  muzzafresca: { n: "Muzzarella fresca", img: i("muzza-1", "muzza-2"), a: ["lacteos"], s: .8, c: 3 },
+  oregano: { n: "Orégano", img: i(), c: 0 },
+  aceite: { n: "Aceite de oliva", img: i(), c: 0 },
+  pepperoni: { n: "Pepperoni", img: i("pepperoni-1", "pepperoni-2"), s: .55, c: 6 },
+  albahaca: { n: "Albahaca", img: i("albahaca-1", "albahaca-2", "albahaca-3"), s: .55, c: 4 },
+  cebolla: { n: "Cebolla", img: i("cebolla-blanca", "cebolla-morada-1"), s: .8, c: 3 },
+  jamon: { n: "Jamón", img: i("jamon-1", "jamon-2"), s: .8, c: 3 },
+  morron: { n: "Morrón asado", img: i("morron-1", "morron-2", "morron-3", "morron-4"), s: .75, c: 3 },
+  aceitunas: { n: "Aceitunas", img: i("aceituna-1", "aceituna-2", "aceituna-3", "aceituna-4"), s: .4, c: 5 },
+  azul: { n: "Queso azul", img: i("queso-azul-1", "queso-azul-2", "queso-azul-3"), a: ["lacteos"], s: .6, c: 3 },
+  parmesano: { n: "Parmesano", img: i("parmesano-1", "parmesano-2", "parmesano-3", "parmesano-4"), a: ["lacteos"], s: .55, c: 4 },
+  provolone: { n: "Provolone", img: i("muzza-3"), a: ["lacteos"], s: .7, c: 2 },
+  crudo: { n: "Jamón crudo", img: i("crudo-1", "crudo-2"), s: .85, c: 3 },
+  rucula: { n: "Rúcula", img: i("rucula-1", "rucula-2", "rucula-3", "rucula-4"), s: .8, c: 4 },
+  cherry: { n: "Cherry", img: i("cherry-1", "cherry-2", "cherry-3"), s: .45, c: 4 },
+  miel: { n: "Miel picante", img: i("miel"), s: .8, c: 1 }
+};
+const bOf = { clasica: ["carne", "cheddar", "cebolla", "pepinillos", "salsabull", "panpapa"], bacon: ["carne", "cheddar", "panceta", "cebcaram", "bbq", "brioche"],
+  diablo: ["carne", "pepperjack", "jalapenos", "cebmorada", "chipotle", "panchile"], blue: ["medallon", "azul", "rucula", "cebcaram", "brioche"],
+  triple: ["carne3", "cheddar", "pepinillos", "salsabull", "panpapa"], chicken: ["pollo", "coleslaw", "pepinillos", "mielmostaza", "brioche"],
+  verde: ["veggie", "qvegano", "palta", "tomate", "lechuga", "alioli", "panintegral"], papasbull: ["papas", "salsacheddar", "panceta", "verdeo"], aros: ["aro", "dip"], papas: ["papas", "sal"] };
+const pOf = { muzza: ["salsa", "muzza", "oregano"], pepperoni: ["salsa", "muzza", "pepperoni"], margherita: ["salsa", "muzzafresca", "albahaca", "aceite"], fugazzeta: ["muzza", "cebolla", "oregano"],
+  jamon: ["salsa", "muzza", "jamon", "morron", "aceitunas"], "4quesos": ["muzza", "azul", "parmesano", "provolone"], rucula: ["salsa", "muzza", "crudo", "rucula", "parmesano", "cherry"], hothoney: ["salsa", "muzza", "pepperoni", "miel", "albahaca"] };
+const ING = Object.assign({}, BING);
+Object.keys(PING).forEach((k) => (ING["p_" + k] = PING[k]));
+const bEx = [{ k: "carne", n: "Medallón extra", $: 120 }, { k: "cheddar", n: "Cheddar extra", $: 40 }, { k: "panceta", n: "Panceta", $: 70 }, { k: "jalapenos", n: "Jalapeños", $: 30 }, { k: "huevo", n: "Huevo a la plancha", $: 50 }];
+const pEx = [{ k: "p_muzza", n: "Muzza extra", $: 60 }, { k: "p_pepperoni", n: "Pepperoni", $: 80 }, { k: "p_aceitunas", n: "Aceitunas", $: 40 }, { k: "p_jamon", n: "Jamón", $: 70 }, { k: "p_rucula", n: "Rúcula", $: 40 }];
+const file = (x) => "img/prod/" + x.img.split("/").pop();
+const burgers = BURGER.items.map((x) => ({ id: x.id, c: x.cat, n: x.n, d: x.desc, tag: x.tag, img: file(x), shape: "free", ing: bOf[x.id], brand: "Burger Bull", b: "burger", table: "plancha",
+  extras: bEx, noExtras: x.cat !== "burgers", sizes: x.cat === "burgers" ? [{ n: "Sola", d: "la burger", $: x.p }, { n: "Combo", d: "+ papas y bebida", $: x.p + 190 }] : [{ n: "Porción", d: "", $: x.p }] }));
+const pizzas = PIZZA.items.map((x) => ({ id: "pizza-" + x.id, c: "pizzas", n: x.n, d: x.desc, tag: x.tag, img: file(x), shape: "disc", ing: pOf[x.id].map((k) => "p_" + k), baseAlg: ["gluten"], brand: "Pizza Bull", b: "pizza", table: "piedra",
+  extras: pEx, sizes: [{ n: "Entera", d: "8 porciones", $: x.p }, { n: "Porción", d: "1 porción", $: x.pp }] }));
+window.C3 = {
+  table: "plancha", light: 0xffe6c4, baseAlg: [], sizeLabel: "Elegí", hint: "Deslizá para ver más · tocá el del centro y saltan sus ingredientes",
+  cats: [{ c: "burgers", n: "Burgers" }, { c: "acomp", n: "Para acompañar" }, { c: "pizzas", n: "Pizzas" }, { c: "bebidas", n: "Bebidas" }],
+  ING, extras: [], items: [...burgers, ...pizzas],
+  onSettle(p) { document.documentElement.dataset.brand = p.b; document.querySelectorAll(".brands button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.b === p.b)); }
+};
+document.querySelector(".brands").onclick = (e) => { const b = e.target.closest("button"); if (!b || !window.C3API) return; C3API.go(C3API.index((p) => p.b === b.dataset.b)); document.getElementById("carta").scrollIntoView({ behavior: "smooth" }); };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="carta3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Bull · Carta 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="carta3d.css">
+<style>
+/* VOICE: porción estilo New York, cálida y rápida. IDEA: las pizzas giran sobre la piedra verde enharinada y sus ingredientes saltan.
+   PICTURE: pizza entera inclinada en 3D con borde de masa; ingredientes reales flotando. COLOUR+TYPE: verde albahaca, blanco harina, rojo tomate; Big Shoulders + DM Sans.
+   LAYOUT: barra verde, escenario + panel blanco, lista rápida, local verde, footer. */
+:root{color-scheme:light;--stage:#0c2116;--panel:#fbfaf5;--pink:#10231a;--mut:#5f6f66;--line:rgba(16,35,26,.14);--chip:#ebe8de;--acc:#e2321f;--acc-ink:#fff;
+--bar:#13301f;--bar-ink:#fbfaf5;--nfont:"Big Shoulders Display",Impact,sans-serif;--bfont:"DM Sans",system-ui,sans-serif;--namec:#fbfaf5;
+--shade:radial-gradient(46% 40% at 50% 60%,rgba(255,225,170,.18),transparent 72%),linear-gradient(#0c2116 0%,rgba(12,33,22,.95) 24%,rgba(12,33,22,.3) 48%,rgba(12,33,22,0) 62%),radial-gradient(90% 80% at 50% 55%,transparent 55%,rgba(0,0,0,.7) 100%);
+--ck-bg:#fbfaf5;--ck-ink:#10231a;--ck-acc:#e2321f;--ck-acc-ink:#fff;--ck-line:rgba(16,35,26,.14);--ck-font:"DM Sans",system-ui,sans-serif}
+.bigname{color:transparent;-webkit-text-stroke:2px rgba(251,250,245,.9);text-shadow:none}
+.logo b{color:#e2321f;font-weight:inherit}
+</style>
+<link rel="stylesheet" href="stories.css">
+<style>.st-band,.st-bg{--st-bg:#ebe8de;--st-ink:#10231a;--st-card:#fbfaf5;--st-mut:#5f6f66;--st-line:rgba(16,35,26,.14);--st-acc:#e2321f;--st-acc-ink:#fff;--st-hfont:"Big Shoulders Display",Impact,sans-serif;--st-bfont:"DM Sans",system-ui,sans-serif;--st-pic:radial-gradient(circle at 50% 50%,#1b4430,#13301f 70%);}.st-band h2,.st-tx h3,.st-body h3{font-weight:900;text-transform:uppercase}</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true" style="width:32px;height:32px"><path d="M3 6c0 9 6 13 12 13h4c6 0 12-4 12-13-3 5-7 6-11 6h-6C10 12 6 11 3 6Z" fill="#e2321f"/><path d="M10 17h14l-7 15Z" fill="#ffd35c"/><circle cx="16" cy="22" r="1.8" fill="#e2321f"/></svg>PIZZA <b>BULL</b></a>
+  <nav class="links web-only"><a href="#carta">Carta 3D</a><a href="#lista">Lista rápida</a><a href="#historias">Historias</a><a href="#local">El local</a></nav>
+  <span class="mesa" id="mesa" hidden></span>
+</header>
+<div class="app" id="carta"></div>
+<section class="band" id="lista"><div class="in">
+  <h2>Lista rápida</h2><p class="lead">Para pedir rápido. Tocá un nombre para verla en 3D y armarla a tu gusto.</p>
+  <div class="mcats" id="mlist"></div>
+  <p class="fine">Marca, carta y precios de muestra.</p>
+</div></section>
+<section class="st-band web-only" id="historias"></section>
+<section class="band local web-only" id="local"><div class="in">
+  <h2>Al paso o a tu casa</h2>
+  <div class="card"><b>Dirección</b><p>Bulevar Artigas 1500, Parque Batlle, Montevideo</p><p><a href="https://www.google.com/maps/search/?api=1&query=Bulevar+Artigas+1500+Montevideo" rel="noopener">Cómo llegar</a></p></div>
+  <div class="card"><b>Horario</b><p>Todos los días desde las 18 h</p><p>Viernes y sábado también al mediodía</p></div>
+  <div class="card"><b>Pedidos</b><p>WhatsApp 099 000 001</p><p>Delivery $90 · retiro en el local</p></div>
+  <div class="card"><b>Instagram</b><p>@pizzabull.uy</p></div>
+</div></section>
+<footer><span>Pizza Bull · marca y datos de muestra</span><span>Carta 3D por 2222bull</span></footer>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+Bull.init({ key: "pizzabull3d", nombre: "Pizza Bull", wa: "59899000001", envio: 90 });
+const i = (...a) => a;
+const ING = {
+  salsa: { n: "Salsa de tomate", img: i("salsa-tomate"), s: .9, c: 1 },
+  muzza: { n: "Muzzarella", img: i("muzza-1", "muzza-2", "muzza-3"), a: ["lacteos"], s: .8, c: 3 },
+  muzzafresca: { n: "Muzzarella fresca", img: i("muzza-1", "muzza-2"), a: ["lacteos"], s: .8, c: 3 },
+  oregano: { n: "Orégano", img: i(), c: 0 },
+  aceite: { n: "Aceite de oliva", img: i(), c: 0 },
+  pepperoni: { n: "Pepperoni", img: i("pepperoni-1", "pepperoni-2"), s: .55, c: 6 },
+  albahaca: { n: "Albahaca", img: i("albahaca-1", "albahaca-2", "albahaca-3"), s: .55, c: 4 },
+  cebolla: { n: "Cebolla", img: i("cebolla-blanca", "cebolla-morada-1"), s: .8, c: 3 },
+  jamon: { n: "Jamón", img: i("jamon-1", "jamon-2"), s: .8, c: 3 },
+  morron: { n: "Morrón asado", img: i("morron-1", "morron-2", "morron-3", "morron-4"), s: .75, c: 3 },
+  aceitunas: { n: "Aceitunas", img: i("aceituna-1", "aceituna-2", "aceituna-3", "aceituna-4"), s: .4, c: 5 },
+  azul: { n: "Queso azul", img: i("queso-azul-1", "queso-azul-2", "queso-azul-3"), a: ["lacteos"], s: .6, c: 3 },
+  parmesano: { n: "Parmesano", img: i("parmesano-1", "parmesano-2", "parmesano-3", "parmesano-4"), a: ["lacteos"], s: .55, c: 4 },
+  provolone: { n: "Provolone", img: i("muzza-3"), a: ["lacteos"], s: .7, c: 2 },
+  crudo: { n: "Jamón crudo", img: i("crudo-1", "crudo-2"), s: .85, c: 3 },
+  rucula: { n: "Rúcula", img: i("rucula-1", "rucula-2", "rucula-3", "rucula-4"), s: .8, c: 4 },
+  cherry: { n: "Cherry", img: i("cherry-1", "cherry-2", "cherry-3"), s: .45, c: 4 },
+  miel: { n: "Miel picante", img: i("miel"), s: .8, c: 1 }
+};
+const ingOf = { muzza: ["salsa", "muzza", "oregano"], pepperoni: ["salsa", "muzza", "pepperoni"], margherita: ["salsa", "muzzafresca", "albahaca", "aceite"], fugazzeta: ["muzza", "cebolla", "oregano"],
+  jamon: ["salsa", "muzza", "jamon", "morron", "aceitunas"], "4quesos": ["muzza", "azul", "parmesano", "provolone"], rucula: ["salsa", "muzza", "crudo", "rucula", "parmesano", "cherry"], hothoney: ["salsa", "muzza", "pepperoni", "miel", "albahaca"] };
+window.C3 = {
+  table: "piedra", light: 0xfff2dc, baseAlg: ["gluten"], sizeLabel: "Tamaño", hint: "Deslizá para ver más · tocá la del centro y saltan sus ingredientes",
+  cats: [{ c: "pizzas", n: "Pizzas" }, { c: "bebidas", n: "Bebidas" }],
+  ING, extras: [{ k: "muzza", n: "Muzza extra", $: 60 }, { k: "pepperoni", n: "Pepperoni", $: 80 }, { k: "aceitunas", n: "Aceitunas", $: 40 }, { k: "jamon", n: "Jamón", $: 70 }, { k: "rucula", n: "Rúcula", $: 40 }],
+  items: PIZZA.items.map((x) => ({ id: x.id, c: "pizzas", n: x.n, d: x.desc, tag: x.tag, img: "img/prod/" + x.img.split("/").pop(), shape: "disc", ing: ingOf[x.id],
+    sizes: [{ n: "Entera", d: "8 porciones", $: x.p }, { n: "Porción", d: "1 porción", $: x.pp }] }))
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="carta3d.js"></script>
+<script src="stories-data.js"></script>
+<script src="stories.js"></script>
+<script>
+Stories.mount({ el: "#historias", key: "pizzabull3d", title: "Historias de la carta", lead: "De Nápoles a Nueva York y al Río de la Plata. Y abajo, el lugar para la historia del local.",
+  note: "Historias de muestra. Cada local carga las suyas: cómo empezó, quién cocina, de dónde vienen los ingredientes.",
+  ownText: "Este espacio es del local: cómo empezó, quién amasa, cuánto leva la masa. Probá escribir una historia y mirá cómo queda.",
+  items: STORY_DATA.pizza.map((s) => Object.assign({}, s, { img: "img/prod/p-" + s.id + ".webp" })),
+  onTry: (id) => { C3API.go(C3API.index((p) => p.id === id)); document.getElementById("carta").scrollIntoView({ behavior: "smooth" }); } });
+</script>
+</body>
+</html>
