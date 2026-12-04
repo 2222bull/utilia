@@ -75,6 +75,19 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cart{white-space:nowrap;gap:10px;font-size:13px!important;margin:10px 14px 16px;background:#1f6f6b;color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
 .cart span{opacity:.85;font-weight:500}
 
+.chips button{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid #D9CBB7;background:transparent;color:#2A1A10;white-space:nowrap;cursor:pointer}
+.chips button.on{background:#1f6f6b;border-color:#1f6f6b;color:#fff}
+.it img{width:44px;height:44px;object-fit:contain;flex-shrink:0;border-radius:12px;background:#F3EADC}
+.it>div{flex:1;min-width:0}.it b{font-size:14px;line-height:1.2}.it small{display:block;margin-top:2px}.it .p{margin-left:0!important}.it{gap:10px!important;padding:8px!important}
+.it .add{width:32px;height:32px;border-radius:50%;border:0;background:#1f6f6b;color:#fff;font:700 18px/1 Inter;cursor:pointer;flex-shrink:0;margin-left:8px;transition:transform .15s}
+.it .add:active{transform:scale(.85)}
+.it .q{min-width:18px;text-align:center;font-weight:700;font-size:13px;color:#1f6f6b}
+.items{overflow:hidden}
+.cart{border:0;width:calc(100% - 28px);font-family:Inter,sans-serif;cursor:pointer;transition:background .2s}
+.cart.bump{animation:bump .3s}
+.cart.sent{background:#2A1A10}
+@keyframes bump{50%{transform:scale(1.04)}}
+.phone-hint{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
 /* problems */
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.cards3{grid-template-columns:1fr}}
@@ -194,19 +207,15 @@ footer a{color:var(--cream)}
     </div>
     <div class="proof"><span><i></i>Lista en 7 días</span><span><i></i>Sin apps ni registros</span><span><i></i>Pedidos directo a tu WhatsApp</span></div>
   </div>
-  <div class="phone-wrap">
+  <div class="phone-wrap"><span class="phone-hint">Probala: tocá las categorías y sumá productos</span>
     <div class="tiles" aria-hidden="true"><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-    <div class="phone" role="img" aria-label="Ejemplo de carta online en un celular: Bull Café, mesa 4">
+    <div class="phone" aria-label="Demo de carta online: Bull Café, mesa 4">
       <div class="screen">
         <div class="scr-top"><small>Mesa 4</small><div>Bull Café</div></div>
-        <div class="chips"><span class="on">Cafés</span><span>Dulces</span><span>Salados</span><span>Fríos</span></div>
-        <div class="items">
-          <div class="it"><span class="dot" style="background:linear-gradient(135deg,#C69C6D,#7A4B2A)"></span><div><b>Latte</b><small>Leche a elección</small></div><span class="p">$170</span></div>
-          <div class="it"><span class="dot" style="background:linear-gradient(135deg,#E9D3B0,#B07A45)"></span><div><b>Cappuccino</b><small>Con cacao</small></div><span class="p">$160</span></div>
-          <div class="it"><span class="dot" style="background:linear-gradient(135deg,#F2C46D,#C27B2C)"></span><div><b>Medialunas x2</b><small>De manteca</small></div><span class="p">$90</span></div>
-          <div class="it"><span class="dot" style="background:linear-gradient(135deg,#9BC08A,#4F7A3A)"></span><div><b>Tostado de palta</b><small>Masa madre</small></div><span class="p">$290</span></div>
-        </div>
-        <div class="cart"><span>2 productos</span>Enviar pedido · $330</div>
+        <div class="chips" id="dchips" role="tablist" aria-label="Categorías"></div>
+        <div class="items" id="ditems"></div>
+        <button type="button" class="cart" id="dcart"><span id="dcount">Tocá + para sumar</span><b id="dsend">Enviar pedido</b></button>
+      </div>
       </div>
     </div>
   </div>
@@ -391,6 +400,34 @@ document.querySelectorAll(".js-contact").forEach(a => {
   a.href = WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg) : "https://ig.me/m/" + IG;
   a.target = "_blank"; a.rel = "noopener";
 });
+
+// Demo interactiva del celular
+(function(){
+  const M = {
+    "Cafés":[["Latte","Leche a elección",170,"c-latte"],["Cappuccino","Con cacao",160,"c-cappuccino"],["Flat white","Doble shot",180,"c-flatwhite"],["Espresso","Corto e intenso",110,"c-espresso"]],
+    "Dulces":[["Medialunas x2","De manteca",90,"c-medialunas"],["Brownie","Con chips",150,"c-brownie"],["Cheesecake","Frutos rojos",220,"c-cheesecake"]],
+    "Salados":[["Tostado","Jamón y queso",240,"c-tostado"],["Tostado de palta","Huevo pochado",290,"c-avocado"]],
+    "Fríos":[["Iced latte","Con hielo",190,"c-iced"],["Chocolate","Con crema",180,"c-chocolate"]]
+  };
+  const cart = {}; let cat = "Cafés";
+  const $c = document.getElementById("dchips"), $i = document.getElementById("ditems"), $b = document.getElementById("dcart");
+  function chips(){ $c.innerHTML = ""; Object.keys(M).forEach(k => { const b = document.createElement("button"); b.type="button"; b.textContent=k; b.setAttribute("role","tab"); b.setAttribute("aria-selected", k===cat); if(k===cat) b.className="on"; b.onclick=()=>{cat=k; chips(); items();}; $c.appendChild(b); }); }
+  function items(){ $i.innerHTML = ""; M[cat].forEach(([n,d,pr,img]) => {
+      const r = document.createElement("div"); r.className="it";
+      r.innerHTML = '<img src="/cafe/img/prod/'+img+'.webp" alt="" loading="lazy"><div><b></b><small></small></div><span class="q"></span><button type="button" class="add">+</button>';
+      r.querySelector("b").textContent=n; r.querySelector("small").innerHTML='<strong style="color:#2A1A10">$'+pr+'</strong> · '; r.querySelector("small").append(d);
+      r.querySelector(".q").textContent = cart[n] ? cart[n].q : "";
+      const btn = r.querySelector(".add"); btn.setAttribute("aria-label","Sumar "+n);
+      btn.onclick = () => { cart[n] = cart[n] || {q:0,p:pr}; cart[n].q++; r.querySelector(".q").textContent = cart[n].q; total(true); };
+      $i.appendChild(r); }); }
+  function total(bump){ let q=0,t=0; Object.values(cart).forEach(x=>{q+=x.q;t+=x.q*x.p;});
+    document.getElementById("dcount").textContent = q ? q+(q>1?" productos":" producto") : "Tocá + para sumar";
+    document.getElementById("dsend").textContent = q ? "Enviar pedido · $"+t : "Enviar pedido";
+    $b.classList.remove("sent"); if(bump){ $b.classList.remove("bump"); void $b.offsetWidth; $b.classList.add("bump"); } }
+  $b.onclick = () => { if(!Object.keys(cart).length) return; $b.classList.add("sent"); document.getElementById("dcount").textContent="Mesa 4"; document.getElementById("dsend").textContent="Pedido enviado ✓";
+    setTimeout(()=>{ Object.keys(cart).forEach(k=>delete cart[k]); items(); total(false); }, 2200); };
+  chips(); items(); total(false);
+})();
 </script>
 </body>
 </html>
