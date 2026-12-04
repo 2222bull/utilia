@@ -11,6 +11,8 @@ Web de Utilia y demos de cartas online. Sitio estático: no necesita build.
 | `/bull/` | Burger + Pizza Bull, carta 3D combinada |
 | `/pizza-simple/` | Pizza Bull · carta simple |
 | `/brand/` | Logo e ícono |
+| `/desborde/` | **Desborde** (cliente en prueba) · carta 3D + web completa con fotos reales |
+| `/desborde/panel/` | Panel de Desborde (contraseña privada, se guarda solo el hash en `functions/_lib.js`) |
 
 Modos de cada demo: `#qr` (solo carta), `#mesa-4` (pedido marcado como mesa 4), `#nombre-producto` (abre ese producto en las 3D).
 

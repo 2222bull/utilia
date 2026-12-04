@@ -2,6 +2,9 @@
 // Requiere una base D1 vinculada al proyecto con el nombre DB.
 
 export const DEMOS = { burger: "bull2026" }; // locales de demostración y su contraseña pública
+// Clientes en prueba sin contraseña cargada en la base: solo se guarda el hash (el repo es público).
+// Se reemplaza al crear la contraseña con /api/admin/pass.
+export const PASSHASH = { desborde: "Tm7by3qo54fJiaxn3hbzDA$V-fbBCiu4F2lWEmhscLctqKmqh5BibxzmUm1McDD5NU" };
 
 const enc = new TextEncoder();
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -48,6 +51,7 @@ export async function checkPass(D, slug, pass) {
   if (typeof pass !== "string" || !pass) return false;
   const row = await D.prepare("SELECT pass FROM locales WHERE slug=?").bind(slug).first();
   if (row && row.pass) { const [salt] = row.pass.split("$"); return (await hashPass(pass, salt)) === row.pass; }
+  if (PASSHASH[slug]) { const [salt] = PASSHASH[slug].split("$"); return (await hashPass(pass, salt)) === PASSHASH[slug]; }
   return DEMOS[slug] !== undefined && pass === DEMOS[slug];
 }
 
