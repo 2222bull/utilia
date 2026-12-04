@@ -91,6 +91,7 @@ function onSettle(i) {
   if (sel !== i) { sel = -1; three && three.clear(); }
   if (P[i].table) setTable(P[i].table);
   if (C.onSettle) C.onSettle(P[i]);
+  if (window.Theme) window.Theme.set(P[i].id);
   renderPanel();
 }
 const activeParts = (i) => { const c = cfg[i]; return [...P[i].ing.filter((k) => !c.off.has(k)), ...[...c.ext].map((k) => "x_" + k)].filter((k) => ING[k] && ING[k].fly !== false && ING[k].img && ING[k].img.length); };

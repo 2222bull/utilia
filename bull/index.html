@@ -134,6 +134,7 @@ window.C3 = {
 document.querySelector(".brands").onclick = (e) => { const b = e.target.closest("button"); if (!b || !window.C3API) return; C3API.go(C3API.index((p) => p.b === b.dataset.b)); document.getElementById("carta").scrollIntoView({ behavior: "smooth" }); };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="themes.js"></script>
 <script src="carta3d.js"></script>
 </body>
 </html>
