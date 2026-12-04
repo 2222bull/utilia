@@ -15,7 +15,11 @@ export async function db(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS locales (slug TEXT PRIMARY KEY, pass TEXT, ovr TEXT, updated INTEGER)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, slug TEXT, mime TEXT, data BLOB, status TEXT, created INTEGER)")
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, slug TEXT, mime TEXT, data BLOB, status TEXT, created INTEGER)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, slug TEXT, mesa TEXT, items TEXT, total INTEGER, note TEXT, status TEXT, created INTEGER, updated INTEGER)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, slug TEXT, mesa TEXT, kind TEXT, status TEXT, created INTEGER)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS orders_slug ON orders (slug, created)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS calls_slug ON calls (slug, created)")
   ]);
   return env.DB;
 }
@@ -72,3 +76,6 @@ export function isAdmin(env, request) {
   const k = env.ADMIN_KEY, h = request.headers.get("x-admin-key") || "";
   return !!k && k.length >= 12 && h === k;
 }
+
+export const newId = (n = 8) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+export const okMesa = (m) => /^[0-9]{1,3}$/.test(String(m || ""));

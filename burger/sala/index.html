@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sala · Burger Bull</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111418;--ink2:#1C2128;--line:#2C333D;--cream:#F4F2EE;--mute:#A9AEB6;--or:#FF5A1F;--ok:#2FB574;--blue:#4C8DFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(17,20,24,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk"}
+.brand small{display:block;font:500 13px Inter;color:var(--mute)}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(47,181,116,.2)}
+.live.off i{background:#E5484D;box-shadow:none}
+main{max-width:1400px;margin:0 auto;padding:16px}
+.calls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.call{display:flex;align-items:center;gap:12px;background:var(--or);color:var(--ink);border-radius:16px;padding:10px 12px 10px 16px;font-weight:600}
+.call:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;animation:pulse 1s ease-in-out infinite}
+.call.cuenta{background:var(--blue);color:#fff}
+.call b{font:700 22px "Space Grotesk"}
+.call button{border:0;border-radius:999px;background:rgba(0,0,0,.18);padding:0 14px;min-height:40px;font-weight:600;cursor:pointer}
+@keyframes pulse{50%{opacity:.2}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:10px}
+.col h2 span{background:var(--ink2);border-radius:999px;padding:0 10px;color:var(--cream)}
+.empty{color:#5F6670;font-size:14px;border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+.ord{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ord.nuevo{border-color:var(--or);box-shadow:0 0 0 1px var(--or)}
+.ord.listo{border-color:var(--ok)}
+.ord .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ord .mesa{font:700 26px "Space Grotesk"}
+.ord .ago{font-size:13px;color:var(--mute)}
+.ord ul{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ord li{display:flex;gap:10px}
+.ord li b{min-width:28px;font:700 17px "Space Grotesk";color:var(--or)}
+.ord li small{display:block;color:var(--mute);font-size:13px}
+.ord .note{background:#2A2F36;border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+.ord .foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ord .tot{font-weight:600;margin-right:auto}
+.go{border:0;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;padding:0 18px;min-height:46px;cursor:pointer}
+.ord.listo .go{background:var(--ok);color:#06130C}
+.x{border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:46px;color:var(--mute);cursor:pointer}
+.done{opacity:.5}
+.login{max-width:380px;margin:12vh auto 0;padding:24px;background:var(--ink2);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:12px}
+.login input{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+.login button{border:0;border-radius:999px;background:var(--or);color:var(--ink);font-weight:700;min-height:48px;cursor:pointer}
+.demo{background:#2A2117;border:1px solid #5A3A1A;border-radius:12px;padding:10px 12px;font-size:14px}
+.err{color:#FF8A8A;font-size:14px;min-height:20px}
+.sound{border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:40px;color:var(--cream);cursor:pointer;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="brand">
+    <svg width="22" height="27" viewBox="0 -24 100 124" aria-hidden="true"><rect x="40" y="-22" width="20" height="20" rx="5" fill="#FF5A1F"/><g fill="#F4F2EE"><rect width="28" height="28" rx="6"/><rect y="36" width="28" height="28" rx="6"/><rect y="72" width="28" height="28" rx="6"/><rect x="36" y="72" width="28" height="28" rx="6"/><rect x="72" width="28" height="28" rx="6"/><rect x="72" y="36" width="28" height="28" rx="6"/><rect x="72" y="72" width="28" height="28" rx="6"/></g></svg>
+    <div>Burger Bull · Sala<small>Pedidos de las mesas en vivo</small></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="sound" id="snd" type="button" hidden>Activar sonido</button>
+    <span class="live" id="live"><i></i><span>En vivo</span></span>
+  </div>
+</div></header>
+
+<main>
+  <form class="login" id="login">
+    <h1>Pantalla de sala</h1>
+    <p style="margin:0;color:var(--mute);font-size:14px">Para la cocina, la barra o el celular del mozo. Los pedidos de las mesas aparecen solos.</p>
+    <div class="demo">Demo: contraseña <b>bull2026</b>. Abrí la carta con <b>#mesa-4</b> en otro celular y hacé un pedido.</div>
+    <label for="pw" style="font-weight:600;font-size:14px">Contraseña</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="calls" id="calls" aria-live="polite"></div>
+    <div class="cols">
+      <section class="col"><h2>Nuevos <span id="c-nuevo">0</span></h2><div id="l-nuevo"></div></section>
+      <section class="col"><h2>En cocina <span id="c-cocina">0</span></h2><div id="l-cocina"></div></section>
+      <section class="col"><h2>Listos para llevar <span id="c-listo">0</span></h2><div id="l-listo"></div></section>
+    </div>
+  </div>
+</main>
+
+<script>
+const SLUG = "burger", API = "/api", $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => "$" + Math.round(n).toLocaleString("es-UY");
+let lastKey = "", lastDraw = 0, TOKEN = localStorage.getItem("utilia_tok_" + SLUG) || "", seen = null, seenCalls = null, timer, actx = null;
+const NEXT = { nuevo: ["cocina", "Mandar a cocina"], cocina: ["listo", "Marcar listo"], listo: ["entregado", "Entregado"] };
+
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, Object.assign({}, opt, { headers: { "content-type": "application/json", authorization: "Bearer " + TOKEN } }));
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/login") { logout(); throw new Error("Tu sesión venció"); }
+  if (!r.ok) throw new Error(j.error || "Algo falló");
+  return j;
+}
+function logout() { TOKEN = ""; localStorage.removeItem("utilia_tok_" + SLUG); clearTimeout(timer); $("#app").hidden = true; $("#login").hidden = false; }
+$("#login").onsubmit = async (e) => {
+  e.preventDefault(); $("#lerr").textContent = "";
+  try { const j = await api("/login", { method: "POST", body: JSON.stringify({ slug: SLUG, password: $("#pw").value }) }); TOKEN = j.token; localStorage.setItem("utilia_tok_" + SLUG, TOKEN); start(); }
+  catch (er) { $("#lerr").textContent = er.message; }
+};
+
+function beep() {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") return;
+    [0, .18].forEach((d) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(.0001, actx.currentTime + d); g.gain.exponentialRampToValueAtTime(.3, actx.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d + .15);
+      o.start(actx.currentTime + d); o.stop(actx.currentTime + d + .16); }); } catch (e) {}
+  if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+}
+$("#snd").onclick = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); $("#snd").hidden = true; beep(); };
+
+const ago = (t, now) => { const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? "recién" : "hace " + m + " min"; };
+function card(o, now) {
+  const nx = NEXT[o.status];
+  return `<article class="ord ${o.status}">
+    <div class="top"><span class="mesa">Mesa ${esc(o.mesa)}</span><span class="ago">${ago(o.created, now)}</span></div>
+    <ul>${o.items.map((x) => `<li><b>${x.q}×</b><div>${esc(x.n)}${x.d ? `<small>${esc(x.d)}</small>` : ""}</div></li>`).join("")}</ul>
+    ${o.note ? `<div class="note">📝 ${esc(o.note)}</div>` : ""}
+    <div class="foot"><span class="tot">${money(o.total)}</span>
+      ${o.status === "nuevo" ? `<button class="x" type="button" data-o="${o.id}" data-s="cancelado">Cancelar</button>` : ""}
+      ${nx ? `<button class="go" type="button" data-o="${o.id}" data-s="${nx[0]}">${nx[1]}</button>` : ""}</div>
+  </article>`;
+}
+async function refresh() {
+  clearTimeout(timer);
+  try {
+    const j = await api("/sala/" + SLUG); $("#live").classList.remove("off"); $("#live span").textContent = "En vivo";
+    const ids = new Set(j.orders.map((o) => o.id)), cids = new Set(j.calls.map((c) => c.id));
+    if (seen && ([...ids].some((i) => !seen.has(i)) || [...cids].some((i) => !seenCalls.has(i)))) { beep(); document.title = "🔔 Nuevo · Sala"; setTimeout(() => (document.title = "Sala · Burger Bull"), 4000); }
+    seen = ids; seenCalls = cids;
+    const key = JSON.stringify([j.orders.map((o) => [o.id, o.status]), j.calls.map((c) => c.id)]);
+    if (key === lastKey && j.now - lastDraw < 30000) { timer = setTimeout(refresh, 3000); return; }
+    lastKey = key; lastDraw = j.now;
+    ["nuevo", "cocina", "listo"].forEach((s) => { const l = j.orders.filter((o) => o.status === s); $("#c-" + s).textContent = l.length;
+      $("#l-" + s).innerHTML = l.length ? l.map((o) => card(o, j.now)).join("") : `<div class="empty">Nada por ahora</div>`; });
+    $("#calls").innerHTML = j.calls.map((c) => `<div class="call ${c.kind}"><span>${c.kind === "mozo" ? "🙋 Llaman al mozo" : "🧾 Piden la cuenta"}</span><b>Mesa ${esc(c.mesa)}</b><button type="button" data-c="${c.id}">Atendido</button></div>`).join("");
+  } catch (e) { $("#live").classList.add("off"); $("#live span").textContent = "Sin conexión"; }
+  timer = setTimeout(refresh, 3000);
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-o],button[data-c]"); if (!b) return; b.disabled = true;
+  try { await api("/sala/" + SLUG, { method: "POST", body: JSON.stringify(b.dataset.o ? { order: b.dataset.o, status: b.dataset.s } : { call: b.dataset.c }) }); }
+  catch (er) {} refresh();
+});
+function start() { $("#login").hidden = true; $("#app").hidden = false; $("#snd").hidden = false; refresh(); }
+if (TOKEN) start();
+</script>
+</body>
+</html>

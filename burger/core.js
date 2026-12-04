@@ -122,6 +122,7 @@
     $("#ck-total").textContent = money(t.tot);
     f.classList.toggle("is-delivery", f.modo.value === "delivery");
     $("#ck-send").href = "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(message());
+    if (window.BullHooks && window.BullHooks.render) window.BullHooks.render();
   }
 
   function open() {
@@ -161,6 +162,8 @@
       toast("Agregado: " + item.n);
       const fab = $("#ck-fab"); fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump");
     },
-    get mesa() { return mesa; }
+    get mesa() { return mesa; },
+    get cart() { return cart.map((x) => Object.assign({}, x)); },
+    clear() { cart = []; save(); render(); }
   };
 })();

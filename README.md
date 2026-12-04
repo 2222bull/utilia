@@ -35,3 +35,9 @@ Marcas, precios y datos de las demos son de muestra.
 - Administración (solo Douglas): variable `ADMIN_KEY` (mín. 12 caracteres) en el proyecto de Cloudflare.
   - `GET/POST /api/admin/photos` con header `x-admin-key` → ver y aprobar fotos.
   - `POST /api/admin/pass` `{ slug, password }` → crear la contraseña del panel de un local.
+
+## Servicio de sala (pedidos desde la mesa)
+
+- Cliente: la carta con `#mesa-N` manda el pedido a la cocina (`sala.js`), muestra botones Llamar al mozo / Pedir la cuenta y el estado del pedido (Recibido → En cocina → Listo).
+- Personal: `/burger/sala/` (misma contraseña del panel). Pedidos en tres columnas, llamados arriba, sonido y vibración al entrar algo nuevo. Se actualiza cada 3 s.
+- API: `POST /api/pedido/<local>`, `GET /api/pedido/<local>/<id>`, `POST /api/llamar/<local>`, `GET/POST /api/sala/<local>`.
